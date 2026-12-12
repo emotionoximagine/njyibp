@@ -1,0 +1,8 @@
+{
+  "identifier": "workbench",
+  "description": "Report the first frame and acknowledge a completed shutdown from the local workbench.",
+  "windows": ["main"],
+  "remote": { "urls": ["http://127.0.0.1:*"] },
+  "local": false,
+  "permissions": ["allow-frame-ready", "allow-close-completed-window"]
+}

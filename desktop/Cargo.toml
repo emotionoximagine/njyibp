@@ -1,0 +1,31 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "us-grid-desktop"
+version = "0.1.21"
+edition = "2024"
+description = "WebView2 desktop host for the US grid workbench"
+license = "MIT"
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+
+[build-dependencies]
+tauri-build = "=2.7.5"
+
+[dependencies]
+tauri = "=2.12.6"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rfd = "=0.15.4"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "=0.61.2", features = [
+    "Win32_Foundation", "Win32_Graphics_Gdi", "Win32_Security",
+    "Win32_System_LibraryLoader", "Win32_System_Threading",
+    "Win32_UI_HiDpi", "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.release]
+strip = true
+
